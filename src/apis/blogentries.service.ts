@@ -27,8 +27,9 @@ export async function getBlogEntry(
   return await clientAPI<BlogEntryModel>(`project/${projectId}/blog-entry/${blogEntryId}/`, config)
 }
 
-export async function postBlogEntry(projectId: ProjectSlugOrId, body: BlogEntryForm) {
+export async function postBlogEntry(projectId: ProjectSlugOrId, body: BlogEntryForm, config: ConfigBlogEntry = {}) {
   return await clientAPI<BlogEntryModel>(`project/${projectId}/blog-entry/`, {
+    ...config,
     body,
     method: 'POST',
   })
