@@ -102,7 +102,7 @@ type ConfigBlogEntry = ClientAPIOptions;
 type ConfigBlogEntries = ClientAPIOptions<QueryFilterBlogEntry>;
 declare function getBlogEntries(projectId: ProjectSlugOrId, config?: ConfigBlogEntries): Promise<PaginationResult<BlogEntryModel>>;
 declare function getBlogEntry(projectId: ProjectSlugOrId, blogEntryId: BlogEntryId, config?: ConfigBlogEntry): Promise<BlogEntryModel>;
-declare function postBlogEntry(projectId: ProjectSlugOrId, body: BlogEntryForm): Promise<BlogEntryModel>;
+declare function postBlogEntry(projectId: ProjectSlugOrId, body: BlogEntryForm, config?: ConfigBlogEntry): Promise<BlogEntryModel>;
 declare function patchBlogEntry(projectId: ProjectSlugOrId, blogEntryId: BlogEntryId, body: BlogEntryForm): Promise<BlogEntryModel>;
 declare function deleteBlogEntry(projectId: ProjectSlugOrId, blogEntryId: BlogEntryId): Promise<void>;
 declare function postBlogEntryImage(projectId: ProjectSlugOrId, body: FormData, config?: ConfigBlogEntry): Promise<ImageModelCreated>;

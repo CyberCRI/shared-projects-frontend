@@ -188,8 +188,9 @@ async function getBlogEntries(projectId, config = {}) {
 async function getBlogEntry(projectId, blogEntryId, config = {}) {
   return await clientAPI(`project/${projectId}/blog-entry/${blogEntryId}/`, config);
 }
-async function postBlogEntry(projectId, body) {
+async function postBlogEntry(projectId, body, config = {}) {
   return await clientAPI(`project/${projectId}/blog-entry/`, {
+    ...config,
     body,
     method: "POST"
   });
