@@ -62,6 +62,8 @@ export type GeneralLocationPeopleGroup = BaseTranslatedLocationModel & {
 }
 
 export type QueryFilterGroup = Partial<{
+  is_root: boolean
+  managed_groups: boolean
   modules: ModulesQuery<PeopleGroupModulesKeys>
   serializer: 'light' | 'superlight'
 }>
