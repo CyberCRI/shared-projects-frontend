@@ -114,5 +114,8 @@ export type QueryFilterSearch = Partial<
     exclude_groups: PeopleGroupModel['id'][]
     exclude_projects_in_group: PeopleGroupModel['id']
     exclude_users_in_group: PeopleGroupModel['id']
+
+    // return only group when user is "leader"
+    managed_groups: boolean
   } & PaginationQuery
 >
