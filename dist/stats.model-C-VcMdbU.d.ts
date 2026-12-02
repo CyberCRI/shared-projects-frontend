@@ -1,6 +1,6 @@
-import { aG as ProjectSlugOrId, cv as UserSlugOrId, cq as UserModel, M as GroupMemberRoleType, cp as UserFromJWTModel, al as PeopleGroupModel, c4 as TranslatedPeopleGroupModel, af as OrganizationModel, bu as SkillModel, ab as NotificationType, aA as ProjectModel, az as ProjectMemberRoleType, ak as PeopleGroupIdOrSlug, ax as ProjectGroupRoleType, aH as ProjectStatusType, aC as ProjectModulesKeys, cm as TranslatedUserModel, bq as SearchObjectType, V as Language, as as ProjectCategoryModel, bE as TagModel, am as PeopleGroupModulesKeys, bz as StructureModulesKeys, cs as UserModulesKeys, bn as ResearcherModulesKeys, c5 as TranslatedProject } from './instruction.model-BtxTdeXR.js';
+import { aG as ProjectSlugOrId, cx as UserSlugOrId, cq as UserModel, M as GroupMemberRoleType, cp as UserFromJWTModel, al as PeopleGroupModel, c4 as TranslatedPeopleGroupModel, af as OrganizationModel, bu as SkillModel, ab as NotificationType, aA as ProjectModel, az as ProjectMemberRoleType, ak as PeopleGroupIdOrSlug, ax as ProjectGroupRoleType, aH as ProjectStatusType, aC as ProjectModulesKeys, cm as TranslatedUserModel, bq as SearchObjectType, V as Language, as as ProjectCategoryModel, bE as TagModel, am as PeopleGroupModulesKeys, bz as StructureModulesKeys, cs as UserModulesKeys, bn as ResearcherModulesKeys, c5 as TranslatedProject } from './instruction.model-zP6yd7JF.js';
 import { Identifier } from 'typescript';
-import { B as BaseModel, T as Translated, I as ImageModel, c as Ordering, O as Optional, M as ModulesQuery, P as PaginationQuery } from './utils-BmWqX80r.js';
+import { B as BaseModel, T as Translated, I as ImageModel, c as Ordering, O as Optional, M as ModulesQuery, P as PaginationQuery } from './utils-D4gIoZkw.js';
 
 type AttachmentForm = {
     id?: number;

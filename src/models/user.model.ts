@@ -24,6 +24,18 @@ export interface PrivacySettings extends BaseModel {
   socials: PrivacyValue
 }
 
+export interface UserSettings extends BaseModel {
+  id?: number
+  events: boolean
+  news: boolean
+  announcements: boolean
+  publications: boolean
+  profiles: boolean
+  groups: boolean
+  fundings: boolean
+  projects: boolean
+}
+
 export interface UserModel extends BaseModel {
   id: number
   slug: string
@@ -77,6 +89,8 @@ export interface UserModel extends BaseModel {
     skills: number
     notifications: number
   }
+
+  settings?: UserSettings
 
   role?: string
 }
@@ -135,6 +149,8 @@ export interface UserPatchModel {
   signed_terms_and_conditions?: {
     [key: string]: { version: number | null; date: string | null }
   } | null
+
+  settings?: UserSettingsForm
 }
 
 export interface UserPrivacyPatchModel {
@@ -220,3 +236,4 @@ export type UserForm = Partial<
     profile_picture: ImageModel | File | null
   }
 >
+export type UserSettingsForm = UserForm['settings']

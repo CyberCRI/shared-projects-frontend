@@ -1497,6 +1497,30 @@ async function getRandomUsersRecommendationsForUser(organizationCode, config = {
     config
   );
 }
+async function getRecommendationsUsers(organizationCode, config = {}) {
+  return await clientAPI(
+    `organization/${organizationCode}/recomendations/users/`,
+    config
+  );
+}
+async function getRecommendationsProjects(organizationCode, config = {}) {
+  return await clientAPI(
+    `organization/${organizationCode}/recomendations/projects/`,
+    config
+  );
+}
+async function getRecommendationsGroups(organizationCode, config = {}) {
+  return await clientAPI(
+    `organization/${organizationCode}/recomendations/groups/`,
+    config
+  );
+}
+async function getRecommendationsPublications(organizationCode, config = {}) {
+  return await clientAPI(
+    `organization/${organizationCode}/recomendations/publications/`,
+    config
+  );
+}
 
 // src/apis/report.service.ts
 async function reportBug(organizationCode, body, config = {}) {
@@ -2048,6 +2072,10 @@ export {
   getProjectsRecommendationsForUser,
   getRandomProjectsRecommendationsForUser,
   getRandomUsersRecommendationsForUser,
+  getRecommendationsGroups,
+  getRecommendationsProjects,
+  getRecommendationsPublications,
+  getRecommendationsUsers,
   getResearchDocumentCitations,
   getResearchDocumentSimilars,
   getResearcherAffiliated,

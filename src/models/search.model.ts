@@ -13,7 +13,6 @@ import type {
 import type { TranslatedUserModel, UserModel, UserModulesKeys } from './user.model'
 import type { ProjectCategoryModel } from './project-category.model'
 import type { ModulesQuery, Ordering } from '../interfaces/query'
-import type { OrganizationModel } from './organization.model'
 import { PaginationQuery } from '../interfaces/pagination'
 import { ResearcherModulesKeys } from './researcher.model'
 import type { Language, SearchObjectType } from './types'
