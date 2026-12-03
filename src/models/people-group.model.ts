@@ -5,7 +5,7 @@ import type { Translated } from '../interfaces/translated'
 import type { ImageModel } from './image.model'
 import { ModulesQuery } from '../interfaces'
 import type { GroupDataRole } from './types'
-import type { TagModel } from './tag.model'
+import type { TagModel, TranslatedTag } from './tag.model'
 
 export type SubGroup = {
   id: number
@@ -51,10 +51,11 @@ export type PeopleGroupModulesKeys = keyof PeopleGroupModel['modules']
 
 export type TranslatedPeopleGroupModel = Omit<
   Translated<PeopleGroupModel, 'name' | 'description' | 'short_description'>,
-  'locations' | 'structure'
+  'locations' | 'structure' | 'tags'
 > & {
   locations: BaseTranslatedLocationModel[]
   structure?: TranslatedStructure | null
+  tags: TranslatedTag[]
 }
 
 export type GeneralLocationPeopleGroup = BaseTranslatedLocationModel & {

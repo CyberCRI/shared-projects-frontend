@@ -298,9 +298,10 @@ interface PeopleGroupModel {
 }
 type PeopleGroupIdOrSlug = PeopleGroupModel['id'] | PeopleGroupModel['slug'];
 type PeopleGroupModulesKeys = keyof PeopleGroupModel['modules'];
-type TranslatedPeopleGroupModel = Omit<Translated<PeopleGroupModel, 'name' | 'description' | 'short_description'>, 'locations' | 'structure'> & {
+type TranslatedPeopleGroupModel = Omit<Translated<PeopleGroupModel, 'name' | 'description' | 'short_description'>, 'locations' | 'structure' | 'tags'> & {
     locations: BaseTranslatedLocationModel[];
     structure?: TranslatedStructure | null;
+    tags: TranslatedTag[];
 };
 type GeneralLocationPeopleGroup = BaseTranslatedLocationModel & {
     people_group: TranslatedPeopleGroupModel;
