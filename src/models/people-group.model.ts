@@ -66,6 +66,7 @@ export type QueryFilterGroup = Partial<{
   is_root: boolean
   managed_groups: boolean
   modules: ModulesQuery<PeopleGroupModulesKeys>
+  modules_groups: ModulesQuery<PeopleGroupModulesKeys>
   serializer: 'light' | 'superlight'
 }>
 

@@ -1,4 +1,4 @@
-import { aG as ProjectSlugOrId, cx as UserSlugOrId, cq as UserModel, M as GroupMemberRoleType, cp as UserFromJWTModel, al as PeopleGroupModel, c4 as TranslatedPeopleGroupModel, af as OrganizationModel, bu as SkillModel, ab as NotificationType, aA as ProjectModel, az as ProjectMemberRoleType, ak as PeopleGroupIdOrSlug, ax as ProjectGroupRoleType, aH as ProjectStatusType, aC as ProjectModulesKeys, cm as TranslatedUserModel, aT as QueryFilterGroup, aQ as QueryFilterDocument, bb as QueryFilterUser, bq as SearchObjectType, V as Language, as as ProjectCategoryModel, bE as TagModel, am as PeopleGroupModulesKeys, bz as StructureModulesKeys, cs as UserModulesKeys, bn as ResearcherModulesKeys, c5 as TranslatedProject } from './instruction.model-DER7oze3.js';
+import { aG as ProjectSlugOrId, cx as UserSlugOrId, cq as UserModel, M as GroupMemberRoleType, cp as UserFromJWTModel, al as PeopleGroupModel, c4 as TranslatedPeopleGroupModel, af as OrganizationModel, bu as SkillModel, ab as NotificationType, aA as ProjectModel, az as ProjectMemberRoleType, ak as PeopleGroupIdOrSlug, ax as ProjectGroupRoleType, aH as ProjectStatusType, aC as ProjectModulesKeys, cm as TranslatedUserModel, aT as QueryFilterGroup, aQ as QueryFilterDocument, bb as QueryFilterUser, bq as SearchObjectType, V as Language, as as ProjectCategoryModel, bE as TagModel, am as PeopleGroupModulesKeys, bz as StructureModulesKeys, cs as UserModulesKeys, bn as ResearcherModulesKeys, c5 as TranslatedProject } from './instruction.model-Do3NZXjJ.js';
 import { Identifier } from 'typescript';
 import { B as BaseModel, T as Translated, I as ImageModel, c as Ordering, O as Optional, M as ModulesQuery, P as PaginationQuery } from './utils-D4gIoZkw.js';
 
@@ -234,6 +234,7 @@ type QueryFilterProject = Partial<{
     creation_year: string[];
     ids: ProjectModel['id'][];
     modules: ModulesQuery<ProjectModulesKeys>;
+    modules_projects: ModulesQuery<ProjectModulesKeys>;
     serializer: 'light' | 'superlight';
 } & PaginationQuery>;
 type QueryFilterProjectMembers = Partial<{
@@ -326,6 +327,11 @@ type QueryFilterSearch = Partial<{
     only_group_parent_child: boolean;
     group_childs: PeopleGroupIdOrSlug;
     modules: ModulesQuery<ProjectModulesKeys | PeopleGroupModulesKeys | StructureModulesKeys | UserModulesKeys | ResearcherModulesKeys>;
+    modules_projects: ModulesQuery<ProjectModulesKeys>;
+    modules_groups: ModulesQuery<PeopleGroupModulesKeys>;
+    modules_structures: ModulesQuery<StructureModulesKeys>;
+    modules_users: ModulesQuery<UserModulesKeys>;
+    modules_researchers: ModulesQuery<ResearcherModulesKeys>;
     exclude_projects: ProjectModel['id'][];
     exclude_projects_in_project: ProjectModel['id'];
     exclude_groups_in_project: ProjectModel['id'];

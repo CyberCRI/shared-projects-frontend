@@ -103,6 +103,12 @@ export type QueryFilterSearch = Partial<
       | UserModulesKeys
       | ResearcherModulesKeys
     >
+
+    modules_projects: ModulesQuery<ProjectModulesKeys>
+    modules_groups: ModulesQuery<PeopleGroupModulesKeys>
+    modules_structures: ModulesQuery<StructureModulesKeys>
+    modules_users: ModulesQuery<UserModulesKeys>
+    modules_researchers: ModulesQuery<ResearcherModulesKeys>
     // extras
 
     exclude_projects: ProjectModel['id'][]

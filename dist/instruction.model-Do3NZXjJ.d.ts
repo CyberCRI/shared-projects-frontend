@@ -62,6 +62,7 @@ type QueryFilterProjectTab = Partial<{
     show_preview: boolean;
     show_tab: boolean;
     modules: ModulesQuery<ProjectTabModulesKeys>;
+    modules_project_tabs: ModulesQuery<ProjectTabModulesKeys>;
 } & PaginationQuery>;
 type QueryFilterProjectTabItem = Partial<{
     ordering: Ordering<'created_at' | 'updated_at'>;
@@ -310,6 +311,7 @@ type QueryFilterGroup = Partial<{
     is_root: boolean;
     managed_groups: boolean;
     modules: ModulesQuery<PeopleGroupModulesKeys>;
+    modules_groups: ModulesQuery<PeopleGroupModulesKeys>;
     serializer: 'light' | 'superlight';
 }>;
 type QueryFilterGroupHierarchy = QueryFilterGroup & Partial<{
@@ -394,6 +396,7 @@ type QueryFilterStructure = Partial<{
     external: boolean;
     researcher: Researcher['id'];
     modules: ModulesQuery<StructureModulesKeys>;
+    modules_structures: ModulesQuery<StructureModulesKeys>;
 } & PaginationQuery>;
 type QueryFilterStructureDomain = Partial<{} & PaginationQuery>;
 type QueryFilterStructureRelation = Partial<{
@@ -402,6 +405,7 @@ type QueryFilterStructureRelation = Partial<{
     structure: Structure['id'];
     related_structure: Structure['id'];
     modules: ModulesQuery<StructureModulesKeys>;
+    modules_structures: ModulesQuery<StructureModulesKeys>;
 } & PaginationQuery>;
 interface StructureResearcher extends Researcher {
     position_code: PositionCode;
@@ -581,6 +585,7 @@ type QueryFilterDocument = Partial<{
     document_type: DocumentCrisalidType | '';
     roles: Relators;
     modules: ModulesQuery<DocumentModulesKeys>;
+    modules_documents: ModulesQuery<DocumentModulesKeys>;
     ordering: Ordering<'publication_date'>;
     serializer: 'light';
 }>;
@@ -647,6 +652,7 @@ type QueryFilterResearcher = Partial<{
     i10_index_max: number;
     structure: Structure['id'];
     modules: ModulesQuery<ResearcherModulesKeys>;
+    modules_researchers: ModulesQuery<ResearcherModulesKeys>;
 } & PaginationQuery>;
 type QueryFilterJournal = Partial<{
     title: string;
@@ -806,6 +812,8 @@ type QueryFilterUser = Partial<{
     ordering: Ordering<'given_name' | 'family_name' | 'job' | 'current_org_role' | 'email_verified' | 'password_created' | 'last_login' | 'created_at'>;
     search: string;
     modules: ModulesQuery<UserModulesKeys | ResearcherModulesKeys>;
+    modules_users: ModulesQuery<UserModulesKeys>;
+    modules_researchers: ModulesQuery<ResearcherModulesKeys>;
     serializer: 'light' | 'superlight';
     organizations: string;
     current_org_pk: string | number;
@@ -918,6 +926,7 @@ type TranslatedOrganizationModel = Translated<Omit<OrganizationOutput, 'terms_an
 };
 type QueryFilterOrganization = Partial<{
     modules: ModulesQuery<OrganizationModulesKey>;
+    modules_organizations: ModulesQuery<OrganizationModulesKey>;
 }>;
 
 interface TemplateTab extends BaseModel {

@@ -550,6 +550,7 @@ export type QueryFilterDocument = Partial<{
   document_type: DocumentCrisalidType | ''
   roles: Relators
   modules: ModulesQuery<DocumentModulesKeys>
+  modules_documents: ModulesQuery<DocumentModulesKeys>
   ordering: Ordering<'publication_date'>
   serializer: 'light'
 }>
@@ -640,6 +641,7 @@ export type QueryFilterResearcher = Partial<
     structure: Structure['id']
 
     modules: ModulesQuery<ResearcherModulesKeys>
+    modules_researchers: ModulesQuery<ResearcherModulesKeys>
   } & PaginationQuery
 >
 

@@ -191,6 +191,8 @@ export type QueryFilterUser = Partial<
     search: string
     // add user + researchers modules keys
     modules: ModulesQuery<UserModulesKeys | ResearcherModulesKeys>
+    modules_users: ModulesQuery<UserModulesKeys>
+    modules_researchers: ModulesQuery<ResearcherModulesKeys>
     serializer: 'light' | 'superlight'
 
     // TODO check if array is need to is csv (separate by coma)
