@@ -1,14 +1,12 @@
 import {
-  OrganizationModel,
-  ProjectModel,
-  QueryFilterDocument,
-  QueryFilterGroup,
-  QueryFilterProject,
-  QueryFilterUser,
-  UserModel,
-} from '../models'
-import { PaginationQuery, PaginationResult, SimilarityQuery } from '../interfaces'
-import { QueryFilterRecomendation } from '../models/recommendations.model'
+  QueryFilterRecomendation,
+  QueryFilterRecommendationDocument,
+  QueryFilterRecommendationGroup,
+  QueryFilterRecommendationProject,
+  QueryFilterRecommendationUser,
+} from '../models/recommendations.model'
+import { OrganizationModel, ProjectModel, UserModel } from '../models'
+import { PaginationQuery, PaginationResult } from '../interfaces'
 import { clientAPI, ClientAPIOptions } from './client'
 
 type Config = ClientAPIOptions<QueryFilterRecomendation>
@@ -58,7 +56,7 @@ export async function getRandomUsersRecommendationsForUser(
 
 export async function getRecommendationsUsers(
   organizationCode: OrganizationModel['code'],
-  config: ClientAPIOptions<SimilarityQuery<QueryFilterUser>> = {}
+  config: ClientAPIOptions<QueryFilterRecommendationUser> = {}
 ) {
   return await clientAPI<PaginationResult<UserModel>>(
     `organization/${organizationCode}/recomendations/users/`,
@@ -68,7 +66,7 @@ export async function getRecommendationsUsers(
 
 export async function getRecommendationsProjects(
   organizationCode: OrganizationModel['code'],
-  config: ClientAPIOptions<SimilarityQuery<QueryFilterProject>> = {}
+  config: ClientAPIOptions<QueryFilterRecommendationProject> = {}
 ) {
   return await clientAPI<PaginationResult<ProjectModel>>(
     `organization/${organizationCode}/recomendations/projects/`,
@@ -78,7 +76,7 @@ export async function getRecommendationsProjects(
 
 export async function getRecommendationsGroups(
   organizationCode: OrganizationModel['code'],
-  config: ClientAPIOptions<SimilarityQuery<QueryFilterGroup>> = {}
+  config: ClientAPIOptions<QueryFilterRecommendationGroup> = {}
 ) {
   return await clientAPI<PaginationResult<ProjectModel>>(
     `organization/${organizationCode}/recomendations/groups/`,
@@ -88,7 +86,7 @@ export async function getRecommendationsGroups(
 
 export async function getRecommendationsPublications(
   organizationCode: OrganizationModel['code'],
-  config: ClientAPIOptions<SimilarityQuery<QueryFilterDocument>> = {}
+  config: ClientAPIOptions<QueryFilterRecommendationDocument> = {}
 ) {
   return await clientAPI<PaginationResult<ProjectModel>>(
     `organization/${organizationCode}/recomendations/publications/`,

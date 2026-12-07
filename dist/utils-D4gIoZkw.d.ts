@@ -1,8 +1,5 @@
 type Ordering<T extends string> = `?` | `-${T}` | T;
 type ModulesQuery<T extends string> = 'none' | 'all' | T[];
-type SimilarityQuery<T extends object> = T & Partial<{
-    threshold: number;
-}>;
 
 /**
  * Type to modify interface with auto translate fields
@@ -107,4 +104,4 @@ interface IconTab {
 
 type Optional<T, K extends keyof T> = Omit<T, K> & Partial<Pick<T, K>>;
 
-export type { BaseModel as B, ImageModel as I, ModulesQuery as M, Optional as O, PaginationQuery as P, SimilarityQuery as S, Translated as T, Icon as a, IconTab as b, Ordering as c, PaginationResult as d, ImageInput as e, ImageModelCreated as f, ImageOrganizationInput as g, ImageSize as h, ImageTemplateInput as i, ImageVariations as j };
+export type { BaseModel as B, ImageModel as I, ModulesQuery as M, Optional as O, PaginationQuery as P, Translated as T, Icon as a, IconTab as b, Ordering as c, PaginationResult as d, ImageInput as e, ImageModelCreated as f, ImageOrganizationInput as g, ImageSize as h, ImageTemplateInput as i, ImageVariations as j };

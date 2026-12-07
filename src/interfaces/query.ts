@@ -4,8 +4,3 @@
 export type Ordering<T extends string> = `?` | `-${T}` | T
 
 export type ModulesQuery<T extends string> = 'none' | 'all' | T[]
-
-export type SimilarityQuery<T extends object> = T &
-  Partial<{
-    threshold: number
-  }>

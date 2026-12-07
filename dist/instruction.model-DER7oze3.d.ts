@@ -1,4 +1,4 @@
-import { B as BaseModel, b as IconTab, I as ImageModel, c as Ordering, M as ModulesQuery, P as PaginationQuery, T as Translated, O as Optional, h as ImageSize } from './utils--LY-VD8H.js';
+import { B as BaseModel, b as IconTab, I as ImageModel, c as Ordering, M as ModulesQuery, P as PaginationQuery, T as Translated, O as Optional, h as ImageSize } from './utils-D4gIoZkw.js';
 
 type LanguageType = string;
 type AttachmentType = 'file' | 'image' | 'video';
