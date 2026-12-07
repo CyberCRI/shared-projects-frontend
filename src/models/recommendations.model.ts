@@ -3,11 +3,6 @@ import { QueryFilterDocument } from './researcher.model'
 import { QueryFilterGroup } from './people-group.model'
 import { QueryFilterUser } from './user.model'
 
-export type QueryFilterRecomendation = Partial<{
-  count: number
-  pool: number
-}>
-
 export type SimilarityQuery<T extends object> = T &
   Partial<{
     threshold: number

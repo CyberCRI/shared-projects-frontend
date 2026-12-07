@@ -241,10 +241,6 @@ type QueryFilterProjectMembers = Partial<{
     role: ProjectMemberRoleType;
 } & PaginationQuery>;
 
-type QueryFilterRecomendation = Partial<{
-    count: number;
-    pool: number;
-}>;
 type SimilarityQuery<T extends object> = T & Partial<{
     threshold: number;
 }>;
@@ -357,4 +353,4 @@ type Stats = {
     })[];
 };
 
-export type { TranslatedSearchResultGroup as $, AddGroupMembers as A, BaseSearchResult as B, ContactForm as C, QueryFilterRecommendationProject as D, QueryFilterRecommendationUser as E, QueryFilterSearch as F, GroupMember as G, HierarchyGroupModel as H, InvitationModel as I, RemoveGroupModelInput as J, ReportForm as K, ReportModel as L, Mentoring as M, NotificationModel as N, OrganizationType as O, PostGroupData as P, QueryFilterAuthorityOrganization as Q, RemoveGroupMember as R, SearchResultAll as S, SearchResultGroup as T, SearchResultProject as U, SearchResultUser as V, SimilarityQuery as W, Stats as X, TranslatedGroupMember as Y, TranslatedProjectMember as Z, TranslatedSearchResultAll as _, AddParentGroupModelInput as a, TranslatedSearchResultProject as a0, TranslatedSearchResultUser as a1, TrasnlatedHierarchyGroupModel as a2, AttachmentForm as b, AuthorityOrganization as c, ContactModel as d, GroupModel as e, GroupModelInput as f, GroupOuput as g, InvitationModelInput as h, MentoringContactForm as i, NotificationSettingsForm as j, NotificationSettingsModel as k, PostGroupProjects as l, ProjectMemberModel as m, ProjectMemberOutput as n, ProjectMemberPeopleGroupOutput as o, ProjectMembersAddEntry as p, ProjectMembersAddInput as q, ProjectMembersDeleteInput as r, ProjectTeamModel as s, ProjectTeamOutput as t, QueryFilterNotification as u, QueryFilterProject as v, QueryFilterProjectMembers as w, QueryFilterRecomendation as x, QueryFilterRecommendationDocument as y, QueryFilterRecommendationGroup as z };
+export type { TranslatedSearchResultProject as $, AddGroupMembers as A, BaseSearchResult as B, ContactForm as C, QueryFilterRecommendationUser as D, QueryFilterSearch as E, RemoveGroupModelInput as F, GroupMember as G, HierarchyGroupModel as H, InvitationModel as I, ReportForm as J, ReportModel as K, SearchResultGroup as L, Mentoring as M, NotificationModel as N, OrganizationType as O, PostGroupData as P, QueryFilterAuthorityOrganization as Q, RemoveGroupMember as R, SearchResultAll as S, SearchResultProject as T, SearchResultUser as U, SimilarityQuery as V, Stats as W, TranslatedGroupMember as X, TranslatedProjectMember as Y, TranslatedSearchResultAll as Z, TranslatedSearchResultGroup as _, AddParentGroupModelInput as a, TranslatedSearchResultUser as a0, TrasnlatedHierarchyGroupModel as a1, AttachmentForm as b, AuthorityOrganization as c, ContactModel as d, GroupModel as e, GroupModelInput as f, GroupOuput as g, InvitationModelInput as h, MentoringContactForm as i, NotificationSettingsForm as j, NotificationSettingsModel as k, PostGroupProjects as l, ProjectMemberModel as m, ProjectMemberOutput as n, ProjectMemberPeopleGroupOutput as o, ProjectMembersAddEntry as p, ProjectMembersAddInput as q, ProjectMembersDeleteInput as r, ProjectTeamModel as s, ProjectTeamOutput as t, QueryFilterNotification as u, QueryFilterProject as v, QueryFilterProjectMembers as w, QueryFilterRecommendationDocument as x, QueryFilterRecommendationGroup as y, QueryFilterRecommendationProject as z };

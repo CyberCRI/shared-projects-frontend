@@ -1473,30 +1473,6 @@ async function getProjectGroups(projectId, config = {}) {
 }
 
 // src/apis/recommendations.service.ts
-async function getProjectsRecommendationsForUser(organizationCode, config = {}) {
-  return await clientAPI(
-    `organization/${organizationCode}/recommended-project/user/`,
-    config
-  );
-}
-async function getRandomProjectsRecommendationsForUser(organizationCode, config = {}) {
-  return await clientAPI(
-    `organization/${organizationCode}/recommended-project/user/random/`,
-    config
-  );
-}
-async function getUsersRecommendationsForUser(organizationCode, config = {}) {
-  return await clientAPI(
-    `organization/${organizationCode}/recommended-user/user/`,
-    config
-  );
-}
-async function getRandomUsersRecommendationsForUser(organizationCode, config = {}) {
-  return await clientAPI(
-    `organization/${organizationCode}/recommended-user/user/random/`,
-    config
-  );
-}
 async function getRecommendationsUsers(organizationCode, config = {}) {
   return await clientAPI(
     `organization/${organizationCode}/recomendations/users/`,
@@ -2069,9 +2045,6 @@ export {
   getProjectSimilars,
   getProjectTab,
   getProjectTabItem,
-  getProjectsRecommendationsForUser,
-  getRandomProjectsRecommendationsForUser,
-  getRandomUsersRecommendationsForUser,
   getRecommendationsGroups,
   getRecommendationsProjects,
   getRecommendationsPublications,
@@ -2120,7 +2093,6 @@ export {
   getUserResearchDocumentAnalytics,
   getUserSkill,
   getUserSkills,
-  getUsersRecommendationsForUser,
   lockUnlockProject,
   mergeQueryWithOrganization,
   offerMentorship,

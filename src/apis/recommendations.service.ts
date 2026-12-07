@@ -1,58 +1,12 @@
 import {
-  QueryFilterRecomendation,
   QueryFilterRecommendationDocument,
   QueryFilterRecommendationGroup,
   QueryFilterRecommendationProject,
   QueryFilterRecommendationUser,
 } from '../models/recommendations.model'
 import { OrganizationModel, ProjectModel, UserModel } from '../models'
-import { PaginationQuery, PaginationResult } from '../interfaces'
 import { clientAPI, ClientAPIOptions } from './client'
-
-type Config = ClientAPIOptions<QueryFilterRecomendation>
-type ConfigPagination = ClientAPIOptions<PaginationQuery>
-
-// projects
-export async function getProjectsRecommendationsForUser(
-  organizationCode: OrganizationModel['code'],
-  config: ConfigPagination = {}
-) {
-  return await clientAPI<PaginationResult<ProjectModel>>(
-    `organization/${organizationCode}/recommended-project/user/`,
-    config
-  )
-}
-
-export async function getRandomProjectsRecommendationsForUser(
-  organizationCode: OrganizationModel['code'],
-  config: Config = {}
-) {
-  return await clientAPI<ProjectModel[]>(
-    `organization/${organizationCode}/recommended-project/user/random/`,
-    config
-  )
-}
-
-// users
-export async function getUsersRecommendationsForUser(
-  organizationCode: OrganizationModel['code'],
-  config: ConfigPagination = {}
-) {
-  return await clientAPI<PaginationResult<UserModel>>(
-    `organization/${organizationCode}/recommended-user/user/`,
-    config
-  )
-}
-
-export async function getRandomUsersRecommendationsForUser(
-  organizationCode: OrganizationModel['code'],
-  config: Config = {}
-) {
-  return await clientAPI<UserModel[]>(
-    `organization/${organizationCode}/recommended-user/user/random/`,
-    config
-  )
-}
+import { PaginationResult } from '../interfaces'
 
 export async function getRecommendationsUsers(
   organizationCode: OrganizationModel['code'],
