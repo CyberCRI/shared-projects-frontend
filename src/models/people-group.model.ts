@@ -2,10 +2,10 @@ import type { BaseLocationModel, BaseTranslatedLocationModel } from './location.
 import { Structure, TranslatedStructure } from './structure.model'
 import type { OrganizationModel } from './organization.model'
 import type { Translated } from '../interfaces/translated'
+import type { TagModel, TranslatedTag } from './tag.model'
 import type { ImageModel } from './image.model'
 import { ModulesQuery } from '../interfaces'
 import type { GroupDataRole } from './types'
-import type { TagModel, TranslatedTag } from './tag.model'
 
 export type SubGroup = {
   id: number

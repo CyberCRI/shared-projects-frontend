@@ -551,6 +551,7 @@ export type QueryFilterDocument = Partial<{
   roles: Relators
   modules: ModulesQuery<DocumentModulesKeys>
   ordering: Ordering<'publication_date'>
+  serializer: 'light'
 }>
 
 export type QueryFilterAward = Partial<
