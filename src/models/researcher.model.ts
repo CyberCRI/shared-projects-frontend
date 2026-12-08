@@ -1,7 +1,7 @@
 import { Identifier, ResearcherIdentifierType } from './identifiers.model'
+import { ModulesQuery, Ordering, SearchQuery } from '../interfaces/query'
 import { ResearcherStructure, Structure } from './structure.model'
 import { TranslatedUserModel, UserModel } from './user.model'
-import { ModulesQuery, Ordering } from '../interfaces/query'
 import { PaginationQuery } from '../interfaces/pagination'
 import { Translated } from '../interfaces/translated'
 import { TagModel, TranslatedTag } from './tag.model'
@@ -553,6 +553,7 @@ export type QueryFilterDocument = Partial<{
   modules_documents: ModulesQuery<DocumentModulesKeys>
   ordering: Ordering<'publication_date'>
   serializer: 'light'
+  search: SearchQuery<'title' | 'description'>
 }>
 
 export type QueryFilterAward = Partial<

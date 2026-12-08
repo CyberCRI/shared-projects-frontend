@@ -1,4 +1,4 @@
-import { B as BaseModel, b as IconTab, I as ImageModel, c as Ordering, M as ModulesQuery, P as PaginationQuery, T as Translated, O as Optional, h as ImageSize } from './utils-D4gIoZkw.js';
+import { B as BaseModel, b as IconTab, I as ImageModel, c as Ordering, M as ModulesQuery, P as PaginationQuery, T as Translated, O as Optional, h as ImageSize, S as SearchQuery } from './utils-CmtQaisu.js';
 
 type LanguageType = string;
 type AttachmentType = 'file' | 'image' | 'video';
@@ -588,6 +588,7 @@ type QueryFilterDocument = Partial<{
     modules_documents: ModulesQuery<DocumentModulesKeys>;
     ordering: Ordering<'publication_date'>;
     serializer: 'light';
+    search: SearchQuery<'title' | 'description'>;
 }>;
 type QueryFilterAward = Partial<{
     name: string;
