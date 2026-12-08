@@ -34,6 +34,7 @@ export interface UserSettings extends BaseModel {
   groups: boolean
   fundings: boolean
   projects: boolean
+  summary: boolean
 }
 
 export interface UserModel extends BaseModel {

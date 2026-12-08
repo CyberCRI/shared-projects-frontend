@@ -685,6 +685,7 @@ interface UserSettings extends BaseModel {
     groups: boolean;
     fundings: boolean;
     projects: boolean;
+    summary: boolean;
 }
 interface UserModel extends BaseModel {
     id: number;
