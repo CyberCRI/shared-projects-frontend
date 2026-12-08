@@ -588,7 +588,8 @@ type QueryFilterDocument = Partial<{
     modules_documents: ModulesQuery<DocumentModulesKeys>;
     ordering: Ordering<'publication_date'>;
     serializer: 'light';
-    search: SearchQuery<'title' | 'description'>;
+    search_fields: SearchQuery<'title' | 'description'>;
+    search: string;
 }>;
 type QueryFilterAward = Partial<{
     name: string;
