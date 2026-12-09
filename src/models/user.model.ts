@@ -24,6 +24,19 @@ export interface PrivacySettings extends BaseModel {
   socials: PrivacyValue
 }
 
+export interface UserSettings extends BaseModel {
+  id?: number
+  events: boolean
+  news: boolean
+  announcements: boolean
+  publications: boolean
+  profiles: boolean
+  groups: boolean
+  fundings: boolean
+  projects: boolean
+  summary: boolean
+}
+
 export interface UserModel extends BaseModel {
   id: number
   slug: string
@@ -77,6 +90,8 @@ export interface UserModel extends BaseModel {
     skills: number
     notifications: number
   }
+
+  settings?: UserSettings
 
   role?: string
 }
@@ -135,6 +150,8 @@ export interface UserPatchModel {
   signed_terms_and_conditions?: {
     [key: string]: { version: number | null; date: string | null }
   } | null
+
+  settings?: UserSettingsForm
 }
 
 export interface UserPrivacyPatchModel {
@@ -175,6 +192,8 @@ export type QueryFilterUser = Partial<
     search: string
     // add user + researchers modules keys
     modules: ModulesQuery<UserModulesKeys | ResearcherModulesKeys>
+    modules_users: ModulesQuery<UserModulesKeys>
+    modules_researchers: ModulesQuery<ResearcherModulesKeys>
     serializer: 'light' | 'superlight'
 
     // TODO check if array is need to is csv (separate by coma)
@@ -220,3 +239,4 @@ export type UserForm = Partial<
     profile_picture: ImageModel | File | null
   }
 >
+export type UserSettingsForm = UserForm['settings']

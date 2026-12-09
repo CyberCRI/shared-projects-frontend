@@ -91,4 +91,5 @@ export type TranslatedOrganizationModel = Translated<
 
 export type QueryFilterOrganization = Partial<{
   modules: ModulesQuery<OrganizationModulesKey>
+  modules_organizations: ModulesQuery<OrganizationModulesKey>
 }>

@@ -1473,27 +1473,27 @@ async function getProjectGroups(projectId, config = {}) {
 }
 
 // src/apis/recommendations.service.ts
-async function getProjectsRecommendationsForUser(organizationCode, config = {}) {
+async function getRecommendationsUsers(organizationCode, config = {}) {
   return await clientAPI(
-    `organization/${organizationCode}/recommended-project/user/`,
+    `organization/${organizationCode}/recomendations/users/`,
     config
   );
 }
-async function getRandomProjectsRecommendationsForUser(organizationCode, config = {}) {
+async function getRecommendationsProjects(organizationCode, config = {}) {
   return await clientAPI(
-    `organization/${organizationCode}/recommended-project/user/random/`,
+    `organization/${organizationCode}/recomendations/projects/`,
     config
   );
 }
-async function getUsersRecommendationsForUser(organizationCode, config = {}) {
+async function getRecommendationsGroups(organizationCode, config = {}) {
   return await clientAPI(
-    `organization/${organizationCode}/recommended-user/user/`,
+    `organization/${organizationCode}/recomendations/groups/`,
     config
   );
 }
-async function getRandomUsersRecommendationsForUser(organizationCode, config = {}) {
+async function getRecommendationsPublications(organizationCode, config = {}) {
   return await clientAPI(
-    `organization/${organizationCode}/recommended-user/user/random/`,
+    `organization/${organizationCode}/recomendations/publications/`,
     config
   );
 }
@@ -2045,9 +2045,10 @@ export {
   getProjectSimilars,
   getProjectTab,
   getProjectTabItem,
-  getProjectsRecommendationsForUser,
-  getRandomProjectsRecommendationsForUser,
-  getRandomUsersRecommendationsForUser,
+  getRecommendationsGroups,
+  getRecommendationsProjects,
+  getRecommendationsPublications,
+  getRecommendationsUsers,
   getResearchDocumentCitations,
   getResearchDocumentSimilars,
   getResearcherAffiliated,
@@ -2092,7 +2093,6 @@ export {
   getUserResearchDocumentAnalytics,
   getUserSkill,
   getUserSkills,
-  getUsersRecommendationsForUser,
   lockUnlockProject,
   mergeQueryWithOrganization,
   offerMentorship,

@@ -2,10 +2,10 @@ import type { BaseLocationModel, BaseTranslatedLocationModel } from './location.
 import { Structure, TranslatedStructure } from './structure.model'
 import type { OrganizationModel } from './organization.model'
 import type { Translated } from '../interfaces/translated'
+import type { TagModel, TranslatedTag } from './tag.model'
 import type { ImageModel } from './image.model'
 import { ModulesQuery } from '../interfaces'
 import type { GroupDataRole } from './types'
-import type { TagModel } from './tag.model'
 
 export type SubGroup = {
   id: number
@@ -51,10 +51,11 @@ export type PeopleGroupModulesKeys = keyof PeopleGroupModel['modules']
 
 export type TranslatedPeopleGroupModel = Omit<
   Translated<PeopleGroupModel, 'name' | 'description' | 'short_description'>,
-  'locations' | 'structure'
+  'locations' | 'structure' | 'tags'
 > & {
   locations: BaseTranslatedLocationModel[]
   structure?: TranslatedStructure | null
+  tags: TranslatedTag[]
 }
 
 export type GeneralLocationPeopleGroup = BaseTranslatedLocationModel & {
@@ -62,7 +63,10 @@ export type GeneralLocationPeopleGroup = BaseTranslatedLocationModel & {
 }
 
 export type QueryFilterGroup = Partial<{
+  is_root: boolean
+  managed_groups: boolean
   modules: ModulesQuery<PeopleGroupModulesKeys>
+  modules_groups: ModulesQuery<PeopleGroupModulesKeys>
   serializer: 'light' | 'superlight'
 }>
 

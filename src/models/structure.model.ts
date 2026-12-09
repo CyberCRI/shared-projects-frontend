@@ -183,6 +183,7 @@ export type QueryFilterStructure = Partial<
     external: boolean
     researcher: Researcher['id']
     modules: ModulesQuery<StructureModulesKeys>
+    modules_structures: ModulesQuery<StructureModulesKeys>
   } & PaginationQuery
 >
 
@@ -195,6 +196,7 @@ export type QueryFilterStructureRelation = Partial<
     structure: Structure['id']
     related_structure: Structure['id']
     modules: ModulesQuery<StructureModulesKeys>
+    modules_structures: ModulesQuery<StructureModulesKeys>
   } & PaginationQuery
 >
 

@@ -1,4 +1,4 @@
-import { B as BaseModel, b as IconTab, I as ImageModel, c as Ordering, M as ModulesQuery, P as PaginationQuery, T as Translated, O as Optional, h as ImageSize } from './utils-BmWqX80r.js';
+import { B as BaseModel, b as IconTab, I as ImageModel, c as Ordering, M as ModulesQuery, P as PaginationQuery, T as Translated, O as Optional, h as ImageSize, S as SearchQuery } from './utils-CmtQaisu.js';
 
 type LanguageType = string;
 type AttachmentType = 'file' | 'image' | 'video';
@@ -62,6 +62,7 @@ type QueryFilterProjectTab = Partial<{
     show_preview: boolean;
     show_tab: boolean;
     modules: ModulesQuery<ProjectTabModulesKeys>;
+    modules_project_tabs: ModulesQuery<ProjectTabModulesKeys>;
 } & PaginationQuery>;
 type QueryFilterProjectTabItem = Partial<{
     ordering: Ordering<'created_at' | 'updated_at'>;
@@ -298,15 +299,19 @@ interface PeopleGroupModel {
 }
 type PeopleGroupIdOrSlug = PeopleGroupModel['id'] | PeopleGroupModel['slug'];
 type PeopleGroupModulesKeys = keyof PeopleGroupModel['modules'];
-type TranslatedPeopleGroupModel = Omit<Translated<PeopleGroupModel, 'name' | 'description' | 'short_description'>, 'locations' | 'structure'> & {
+type TranslatedPeopleGroupModel = Omit<Translated<PeopleGroupModel, 'name' | 'description' | 'short_description'>, 'locations' | 'structure' | 'tags'> & {
     locations: BaseTranslatedLocationModel[];
     structure?: TranslatedStructure | null;
+    tags: TranslatedTag[];
 };
 type GeneralLocationPeopleGroup = BaseTranslatedLocationModel & {
     people_group: TranslatedPeopleGroupModel;
 };
 type QueryFilterGroup = Partial<{
+    is_root: boolean;
+    managed_groups: boolean;
     modules: ModulesQuery<PeopleGroupModulesKeys>;
+    modules_groups: ModulesQuery<PeopleGroupModulesKeys>;
     serializer: 'light' | 'superlight';
 }>;
 type QueryFilterGroupHierarchy = QueryFilterGroup & Partial<{
@@ -391,6 +396,7 @@ type QueryFilterStructure = Partial<{
     external: boolean;
     researcher: Researcher['id'];
     modules: ModulesQuery<StructureModulesKeys>;
+    modules_structures: ModulesQuery<StructureModulesKeys>;
 } & PaginationQuery>;
 type QueryFilterStructureDomain = Partial<{} & PaginationQuery>;
 type QueryFilterStructureRelation = Partial<{
@@ -399,6 +405,7 @@ type QueryFilterStructureRelation = Partial<{
     structure: Structure['id'];
     related_structure: Structure['id'];
     modules: ModulesQuery<StructureModulesKeys>;
+    modules_structures: ModulesQuery<StructureModulesKeys>;
 } & PaginationQuery>;
 interface StructureResearcher extends Researcher {
     position_code: PositionCode;
@@ -578,7 +585,11 @@ type QueryFilterDocument = Partial<{
     document_type: DocumentCrisalidType | '';
     roles: Relators;
     modules: ModulesQuery<DocumentModulesKeys>;
+    modules_documents: ModulesQuery<DocumentModulesKeys>;
     ordering: Ordering<'publication_date'>;
+    serializer: 'light';
+    search_fields: SearchQuery<'title' | 'description'>;
+    search: string;
 }>;
 type QueryFilterAward = Partial<{
     name: string;
@@ -643,6 +654,7 @@ type QueryFilterResearcher = Partial<{
     i10_index_max: number;
     structure: Structure['id'];
     modules: ModulesQuery<ResearcherModulesKeys>;
+    modules_researchers: ModulesQuery<ResearcherModulesKeys>;
 } & PaginationQuery>;
 type QueryFilterJournal = Partial<{
     title: string;
@@ -663,6 +675,18 @@ interface PrivacySettings extends BaseModel {
     mobile_phone: PrivacyValue;
     email: PrivacyValue;
     socials: PrivacyValue;
+}
+interface UserSettings extends BaseModel {
+    id?: number;
+    events: boolean;
+    news: boolean;
+    announcements: boolean;
+    publications: boolean;
+    profiles: boolean;
+    groups: boolean;
+    fundings: boolean;
+    projects: boolean;
+    summary: boolean;
 }
 interface UserModel extends BaseModel {
     id: number;
@@ -711,6 +735,7 @@ interface UserModel extends BaseModel {
         skills: number;
         notifications: number;
     };
+    settings?: UserSettings;
     role?: string;
 }
 type UserModulesKeys = keyof UserModel['modules'];
@@ -766,6 +791,7 @@ interface UserPatchModel {
             date: string | null;
         };
     } | null;
+    settings?: UserSettingsForm;
 }
 interface UserPrivacyPatchModel {
     profile_picture?: PrivacyValue;
@@ -789,6 +815,8 @@ type QueryFilterUser = Partial<{
     ordering: Ordering<'given_name' | 'family_name' | 'job' | 'current_org_role' | 'email_verified' | 'password_created' | 'last_login' | 'created_at'>;
     search: string;
     modules: ModulesQuery<UserModulesKeys | ResearcherModulesKeys>;
+    modules_users: ModulesQuery<UserModulesKeys>;
+    modules_researchers: ModulesQuery<ResearcherModulesKeys>;
     serializer: 'light' | 'superlight';
     organizations: string;
     current_org_pk: string | number;
@@ -808,6 +836,7 @@ type UserForm = Partial<Omit<UserModel, 'slug' | 'researcher' | 'is_superuser' |
     imageSizes: ImageSize | null;
     profile_picture: ImageModel | File | null;
 }>;
+type UserSettingsForm = UserForm['settings'];
 
 interface SkillModel extends BaseModel {
     id: number;
@@ -900,6 +929,7 @@ type TranslatedOrganizationModel = Translated<Omit<OrganizationOutput, 'terms_an
 };
 type QueryFilterOrganization = Partial<{
     modules: ModulesQuery<OrganizationModulesKey>;
+    modules_organizations: ModulesQuery<OrganizationModulesKey>;
 }>;
 
 interface TemplateTab extends BaseModel {
@@ -1189,4 +1219,4 @@ type QueryFilterInstruction = Partial<{
     to_date: string;
 } & PaginationQuery>;
 
-export type { LocationId as $, AbstractDomain as A, BaseLocationModel as B, Currency as C, DocumentCrisalidType as D, EventForm as E, FaqImageModel as F, FollowedModel as G, FollowedProjectRef as H, Funding as I, GeneralLocationPeopleGroup as J, GenericType as K, GroupDataRole as L, GroupMemberRoleType as M, HarvesterType as N, Identifier as O, InstructionForm as P, InstructionId as Q, InstructionInput as R, InstructionModel as S, Journal as T, JournalIdentifierType as U, Language as V, LanguageType as W, LinkedProject as X, LinkedProjectRef as Y, LocationForm as Z, LocationGeneral as _, AddManyFollowedProject as a, QueryFilterProjectTab as a$, LocationInput as a0, LocationModel as a1, LocationOutput as a2, LocationType as a3, MissionType as a4, NewsForm as a5, NewsImageModel as a6, NewsInput as a7, NewsLocation as a8, NewsModel as a9, ProjectModel as aA, ProjectModuleExtra as aB, ProjectModulesKeys as aC, ProjectOutput as aD, ProjectPublicationStatusType as aE, ProjectRoleType as aF, ProjectSlugOrId as aG, ProjectStatusType as aH, ProjectTab as aI, ProjectTabForm as aJ, ProjectTabItem as aK, ProjectTabItemForm as aL, ProjectTabModulesKeys as aM, ProjectTabType as aN, QueryFilterAward as aO, QueryFilterBioIa as aP, QueryFilterDocument as aQ, QueryFilterEvent as aR, QueryFilterFunding as aS, QueryFilterGroup as aT, QueryFilterGroupHierarchy as aU, QueryFilterInstruction as aV, QueryFilterJournal as aW, QueryFilterNews as aX, QueryFilterOrganization as aY, QueryFilterPatent as aZ, QueryFilterProjectSimilars as a_, NewsOutput as aa, NotificationType as ab, NotificationsSettings as ac, OrganizationDirectoryModel as ad, OrganizationHarvesterType as ae, OrganizationModel as af, OrganizationModulesKey as ag, OrganizationOutput as ah, OrganizationPatchInput as ai, Patent as aj, PeopleGroupIdOrSlug as ak, PeopleGroupModel as al, PeopleGroupModulesKeys as am, PositionCode as an, PrivacySettings as ao, PrivacyValue as ap, ProjectCategoryCreateInput as aq, ProjectCategoryForm as ar, ProjectCategoryModel as as, ProjectCategoryOutput as at, ProjectCategoryPatchInput as au, ProjectCategoryPutInput as av, ProjectForm as aw, ProjectGroupRoleType as ax, ProjectLocationForm as ay, ProjectMemberRoleType as az, AddManyLinkedProjectInput as b, TranslatedLocationGeneral as b$, QueryFilterProjectTabItem as b0, QueryFilterResearcher as b1, QueryFilterResearcherIdentifier as b2, QueryFilterResearcherStructure as b3, QueryFilterResetPassword as b4, QueryFilterSkill as b5, QueryFilterStructure as b6, QueryFilterStructureDomain as b7, QueryFilterStructureRelation as b8, QueryFilterTeaching as b9, StructureRelation as bA, StructureResearcher as bB, SubGroup as bC, TabSlugOrId as bD, TagModel as bE, TagType as bF, Teaching as bG, TeachingDomain as bH, TemplateForm as bI, TemplateId as bJ, TemplateModel as bK, TemplateTab as bL, TemplateTabForm as bM, TermsAndConditions as bN, TransaltedTermsAndConditions as bO, TranslateStructureResearcher as bP, TranslatedAbstractDomain as bQ, TranslatedAward as bR, TranslatedDocumentDomain as bS, TranslatedDocumentJournal as bT, TranslatedEventLocation as bU, TranslatedEventModel as bV, TranslatedFunding as bW, TranslatedInstruction as bX, TranslatedJournal as bY, TranslatedLinkedProject as bZ, TranslatedLocation as b_, QueryFilterTemplate as ba, QueryFilterUser as bb, QueryFilterUserEmail as bc, RelationType as bd, Relators as be, RemoveLinkedProjectInput as bf, Researcher as bg, ResearcherAward as bh, ResearcherDocument as bi, ResearcherDocumentAnalytics as bj, ResearcherDocumentType as bk, ResearcherDomain as bl, ResearcherIdentifierType as bm, ResearcherModulesKeys as bn, ResearcherStructure as bo, Roles as bp, SearchObjectType as bq, SecondaryTagType as br, SkillCleanedForm as bs, SkillForm as bt, SkillModel as bu, StatusType as bv, Structure as bw, StructureDomain as bx, StructureIdentifierType as by, StructureModulesKeys as bz, AnyLocation as c, TranslatedNews as c0, TranslatedNewsLocation as c1, TranslatedOrganizationModel as c2, TranslatedPatent as c3, TranslatedPeopleGroupModel as c4, TranslatedProject as c5, TranslatedProjectCategory as c6, TranslatedProjectTab as c7, TranslatedProjectTabItem as c8, TranslatedResearcher as c9, TranslatedResearcherAward as ca, TranslatedResearcherDocument as cb, TranslatedResearcherDomain as cc, TranslatedResearcherStructure as cd, TranslatedSkill as ce, TranslatedStructure as cf, TranslatedStructureDomain as cg, TranslatedStructureRelation as ch, TranslatedTag as ci, TranslatedTeaching as cj, TranslatedTeachingDomain as ck, TranslatedTemplate as cl, TranslatedUserModel as cm, UnfollowCategoryInput as cn, UserForm as co, UserFromJWTModel as cp, UserModel as cq, UserModuleExtra as cr, UserModulesKeys as cs, UserPatchModel as ct, UserPrivacyPatchModel as cu, UserSlugOrId as cv, AnyProject as d, AnyTranslatedLocation as e, AttachmentType as f, AuthorityOrganizationIdentifierType as g, Award as h, BaseTranslatedLocationModel as i, DocumentDomain as j, DocumentIdentifierType as k, DocumentJournal as l, DocumentModulesKeys as m, EventIdOrSlug as n, EventInput as o, EventLocation as p, EventModel as q, FaqInput as r, FaqModel as s, FollowCategoryInput as t, FollowInput as u, FollowManyOutput as v, FollowModel as w, FollowOutput as x, FollowOutputList as y, FollowProjectOutput as z };
+export type { LocationId as $, AbstractDomain as A, BaseLocationModel as B, Currency as C, DocumentCrisalidType as D, EventForm as E, FaqImageModel as F, FollowedModel as G, FollowedProjectRef as H, Funding as I, GeneralLocationPeopleGroup as J, GenericType as K, GroupDataRole as L, GroupMemberRoleType as M, HarvesterType as N, Identifier as O, InstructionForm as P, InstructionId as Q, InstructionInput as R, InstructionModel as S, Journal as T, JournalIdentifierType as U, Language as V, LanguageType as W, LinkedProject as X, LinkedProjectRef as Y, LocationForm as Z, LocationGeneral as _, AddManyFollowedProject as a, QueryFilterProjectTab as a$, LocationInput as a0, LocationModel as a1, LocationOutput as a2, LocationType as a3, MissionType as a4, NewsForm as a5, NewsImageModel as a6, NewsInput as a7, NewsLocation as a8, NewsModel as a9, ProjectModel as aA, ProjectModuleExtra as aB, ProjectModulesKeys as aC, ProjectOutput as aD, ProjectPublicationStatusType as aE, ProjectRoleType as aF, ProjectSlugOrId as aG, ProjectStatusType as aH, ProjectTab as aI, ProjectTabForm as aJ, ProjectTabItem as aK, ProjectTabItemForm as aL, ProjectTabModulesKeys as aM, ProjectTabType as aN, QueryFilterAward as aO, QueryFilterBioIa as aP, QueryFilterDocument as aQ, QueryFilterEvent as aR, QueryFilterFunding as aS, QueryFilterGroup as aT, QueryFilterGroupHierarchy as aU, QueryFilterInstruction as aV, QueryFilterJournal as aW, QueryFilterNews as aX, QueryFilterOrganization as aY, QueryFilterPatent as aZ, QueryFilterProjectSimilars as a_, NewsOutput as aa, NotificationType as ab, NotificationsSettings as ac, OrganizationDirectoryModel as ad, OrganizationHarvesterType as ae, OrganizationModel as af, OrganizationModulesKey as ag, OrganizationOutput as ah, OrganizationPatchInput as ai, Patent as aj, PeopleGroupIdOrSlug as ak, PeopleGroupModel as al, PeopleGroupModulesKeys as am, PositionCode as an, PrivacySettings as ao, PrivacyValue as ap, ProjectCategoryCreateInput as aq, ProjectCategoryForm as ar, ProjectCategoryModel as as, ProjectCategoryOutput as at, ProjectCategoryPatchInput as au, ProjectCategoryPutInput as av, ProjectForm as aw, ProjectGroupRoleType as ax, ProjectLocationForm as ay, ProjectMemberRoleType as az, AddManyLinkedProjectInput as b, TranslatedLocationGeneral as b$, QueryFilterProjectTabItem as b0, QueryFilterResearcher as b1, QueryFilterResearcherIdentifier as b2, QueryFilterResearcherStructure as b3, QueryFilterResetPassword as b4, QueryFilterSkill as b5, QueryFilterStructure as b6, QueryFilterStructureDomain as b7, QueryFilterStructureRelation as b8, QueryFilterTeaching as b9, StructureRelation as bA, StructureResearcher as bB, SubGroup as bC, TabSlugOrId as bD, TagModel as bE, TagType as bF, Teaching as bG, TeachingDomain as bH, TemplateForm as bI, TemplateId as bJ, TemplateModel as bK, TemplateTab as bL, TemplateTabForm as bM, TermsAndConditions as bN, TransaltedTermsAndConditions as bO, TranslateStructureResearcher as bP, TranslatedAbstractDomain as bQ, TranslatedAward as bR, TranslatedDocumentDomain as bS, TranslatedDocumentJournal as bT, TranslatedEventLocation as bU, TranslatedEventModel as bV, TranslatedFunding as bW, TranslatedInstruction as bX, TranslatedJournal as bY, TranslatedLinkedProject as bZ, TranslatedLocation as b_, QueryFilterTemplate as ba, QueryFilterUser as bb, QueryFilterUserEmail as bc, RelationType as bd, Relators as be, RemoveLinkedProjectInput as bf, Researcher as bg, ResearcherAward as bh, ResearcherDocument as bi, ResearcherDocumentAnalytics as bj, ResearcherDocumentType as bk, ResearcherDomain as bl, ResearcherIdentifierType as bm, ResearcherModulesKeys as bn, ResearcherStructure as bo, Roles as bp, SearchObjectType as bq, SecondaryTagType as br, SkillCleanedForm as bs, SkillForm as bt, SkillModel as bu, StatusType as bv, Structure as bw, StructureDomain as bx, StructureIdentifierType as by, StructureModulesKeys as bz, AnyLocation as c, TranslatedNews as c0, TranslatedNewsLocation as c1, TranslatedOrganizationModel as c2, TranslatedPatent as c3, TranslatedPeopleGroupModel as c4, TranslatedProject as c5, TranslatedProjectCategory as c6, TranslatedProjectTab as c7, TranslatedProjectTabItem as c8, TranslatedResearcher as c9, TranslatedResearcherAward as ca, TranslatedResearcherDocument as cb, TranslatedResearcherDomain as cc, TranslatedResearcherStructure as cd, TranslatedSkill as ce, TranslatedStructure as cf, TranslatedStructureDomain as cg, TranslatedStructureRelation as ch, TranslatedTag as ci, TranslatedTeaching as cj, TranslatedTeachingDomain as ck, TranslatedTemplate as cl, TranslatedUserModel as cm, UnfollowCategoryInput as cn, UserForm as co, UserFromJWTModel as cp, UserModel as cq, UserModuleExtra as cr, UserModulesKeys as cs, UserPatchModel as ct, UserPrivacyPatchModel as cu, UserSettings as cv, UserSettingsForm as cw, UserSlugOrId as cx, AnyProject as d, AnyTranslatedLocation as e, AttachmentType as f, AuthorityOrganizationIdentifierType as g, Award as h, BaseTranslatedLocationModel as i, DocumentDomain as j, DocumentIdentifierType as k, DocumentJournal as l, DocumentModulesKeys as m, EventIdOrSlug as n, EventInput as o, EventLocation as p, EventModel as q, FaqInput as r, FaqModel as s, FollowCategoryInput as t, FollowInput as u, FollowManyOutput as v, FollowModel as w, FollowOutput as x, FollowOutputList as y, FollowProjectOutput as z };

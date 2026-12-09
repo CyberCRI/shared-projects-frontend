@@ -69,6 +69,7 @@ export type QueryFilterProject = Partial<
     creation_year: string[]
     ids: ProjectModel['id'][]
     modules: ModulesQuery<ProjectModulesKeys>
+    modules_projects: ModulesQuery<ProjectModulesKeys>
     serializer: 'light' | 'superlight'
   } & PaginationQuery
 >
