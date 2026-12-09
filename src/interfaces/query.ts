@@ -4,5 +4,3 @@
 export type Ordering<T extends string> = `?` | `-${T}` | T
 
 export type ModulesQuery<T extends string> = 'none' | 'all' | T[]
-
-export type SearchQuery<T extends string> = `^${T}` | `=${T}` | `@${T}` | `$${T}` | T

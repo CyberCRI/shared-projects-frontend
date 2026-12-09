@@ -71,6 +71,7 @@ export type QueryFilterProject = Partial<
     modules: ModulesQuery<ProjectModulesKeys>
     modules_projects: ModulesQuery<ProjectModulesKeys>
     serializer: 'light' | 'superlight'
+    search: string
   } & PaginationQuery
 >
 

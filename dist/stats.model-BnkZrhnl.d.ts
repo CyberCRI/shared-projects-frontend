@@ -1,6 +1,6 @@
-import { aG as ProjectSlugOrId, cx as UserSlugOrId, cq as UserModel, M as GroupMemberRoleType, cp as UserFromJWTModel, al as PeopleGroupModel, c4 as TranslatedPeopleGroupModel, af as OrganizationModel, bu as SkillModel, ab as NotificationType, aA as ProjectModel, az as ProjectMemberRoleType, ak as PeopleGroupIdOrSlug, ax as ProjectGroupRoleType, aH as ProjectStatusType, aC as ProjectModulesKeys, cm as TranslatedUserModel, aT as QueryFilterGroup, aQ as QueryFilterDocument, bb as QueryFilterUser, bq as SearchObjectType, V as Language, as as ProjectCategoryModel, bE as TagModel, am as PeopleGroupModulesKeys, bz as StructureModulesKeys, cs as UserModulesKeys, bn as ResearcherModulesKeys, c5 as TranslatedProject } from './instruction.model-CMsbCJkn.js';
+import { aG as ProjectSlugOrId, cx as UserSlugOrId, cq as UserModel, M as GroupMemberRoleType, cp as UserFromJWTModel, al as PeopleGroupModel, c4 as TranslatedPeopleGroupModel, af as OrganizationModel, bu as SkillModel, ab as NotificationType, aA as ProjectModel, az as ProjectMemberRoleType, ak as PeopleGroupIdOrSlug, ax as ProjectGroupRoleType, aH as ProjectStatusType, aC as ProjectModulesKeys, cm as TranslatedUserModel, aT as QueryFilterGroup, aQ as QueryFilterDocument, bb as QueryFilterUser, bq as SearchObjectType, V as Language, as as ProjectCategoryModel, bE as TagModel, am as PeopleGroupModulesKeys, bz as StructureModulesKeys, cs as UserModulesKeys, bn as ResearcherModulesKeys, c5 as TranslatedProject } from './instruction.model-BP9I8BUD.js';
 import { Identifier } from 'typescript';
-import { B as BaseModel, T as Translated, I as ImageModel, c as Ordering, O as Optional, M as ModulesQuery, P as PaginationQuery } from './utils-CmtQaisu.js';
+import { B as BaseModel, T as Translated, I as ImageModel, c as Ordering, O as Optional, M as ModulesQuery, P as PaginationQuery } from './utils-D4gIoZkw.js';
 
 type AttachmentForm = {
     id?: number;
@@ -236,6 +236,7 @@ type QueryFilterProject = Partial<{
     modules: ModulesQuery<ProjectModulesKeys>;
     modules_projects: ModulesQuery<ProjectModulesKeys>;
     serializer: 'light' | 'superlight';
+    search: string;
 } & PaginationQuery>;
 type QueryFilterProjectMembers = Partial<{
     ordering: Ordering<'role'>;

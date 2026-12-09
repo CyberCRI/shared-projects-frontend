@@ -1,4 +1,4 @@
-import { B as BaseModel, b as IconTab, I as ImageModel, c as Ordering, M as ModulesQuery, P as PaginationQuery, T as Translated, O as Optional, h as ImageSize, S as SearchQuery } from './utils-CmtQaisu.js';
+import { B as BaseModel, b as IconTab, I as ImageModel, c as Ordering, M as ModulesQuery, P as PaginationQuery, T as Translated, O as Optional, h as ImageSize } from './utils-D4gIoZkw.js';
 
 type LanguageType = string;
 type AttachmentType = 'file' | 'image' | 'video';
@@ -313,6 +313,7 @@ type QueryFilterGroup = Partial<{
     modules: ModulesQuery<PeopleGroupModulesKeys>;
     modules_groups: ModulesQuery<PeopleGroupModulesKeys>;
     serializer: 'light' | 'superlight';
+    search: string;
 }>;
 type QueryFilterGroupHierarchy = QueryFilterGroup & Partial<{
     depth: number;
@@ -588,7 +589,6 @@ type QueryFilterDocument = Partial<{
     modules_documents: ModulesQuery<DocumentModulesKeys>;
     ordering: Ordering<'publication_date'>;
     serializer: 'light';
-    search_fields: SearchQuery<'title' | 'description'>;
     search: string;
 }>;
 type QueryFilterAward = Partial<{

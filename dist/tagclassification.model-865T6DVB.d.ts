@@ -1,5 +1,5 @@
-import { B as BaseModel, c as Ordering, T as Translated, P as PaginationQuery, I as ImageModel } from './utils-CmtQaisu.js';
-import { aA as ProjectModel, aG as ProjectSlugOrId, af as OrganizationModel, c5 as TranslatedProject, f as AttachmentType, cq as UserModel, bv as StatusType, a9 as NewsModel, c0 as TranslatedNews, bF as TagType, bE as TagModel, br as SecondaryTagType, ci as TranslatedTag } from './instruction.model-CMsbCJkn.js';
+import { B as BaseModel, c as Ordering, T as Translated, P as PaginationQuery, I as ImageModel } from './utils-D4gIoZkw.js';
+import { aA as ProjectModel, aG as ProjectSlugOrId, af as OrganizationModel, c5 as TranslatedProject, f as AttachmentType, cq as UserModel, bv as StatusType, a9 as NewsModel, c0 as TranslatedNews, bF as TagType, bE as TagModel, br as SecondaryTagType, ci as TranslatedTag } from './instruction.model-BP9I8BUD.js';
 
 interface AnnouncementModel extends BaseModel {
     id: number;

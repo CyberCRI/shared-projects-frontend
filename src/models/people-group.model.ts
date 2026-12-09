@@ -68,6 +68,7 @@ export type QueryFilterGroup = Partial<{
   modules: ModulesQuery<PeopleGroupModulesKeys>
   modules_groups: ModulesQuery<PeopleGroupModulesKeys>
   serializer: 'light' | 'superlight'
+  search: string
 }>
 
 export type QueryFilterGroupHierarchy = QueryFilterGroup &
