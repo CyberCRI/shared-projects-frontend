@@ -93,7 +93,7 @@ export type RemoveLinkedProjectInput = {
   project_ids: string[]
 }
 
-export type ProjectOutput = Required<ProjectModel> & {
+export type ProjectOutput = Required<Omit<ProjectModel, 'similarity'>> & {
   organizations: OrganizationOutput[]
   categories: ProjectCategoryOutput[]
   geolocation_coordinates: LocationOutput

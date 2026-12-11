@@ -1163,7 +1163,7 @@ type AddManyLinkedProjectInput = LinkedProjectRef[];
 type RemoveLinkedProjectInput = {
     project_ids: string[];
 };
-type ProjectOutput = Required<ProjectModel> & {
+type ProjectOutput = Required<Omit<ProjectModel, 'similarity'>> & {
     organizations: OrganizationOutput[];
     categories: ProjectCategoryOutput[];
     geolocation_coordinates: LocationOutput;

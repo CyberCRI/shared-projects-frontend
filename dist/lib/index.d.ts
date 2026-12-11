@@ -1,5 +1,5 @@
 import { P as ProviderParams, R as Right } from '../permissions-CUX6tqOY.js';
-import { af as OrganizationModel, bp as Roles, q as EventModel, al as PeopleGroupModel, S as InstructionModel, a9 as NewsModel, aA as ProjectModel, cq as UserModel } from '../instruction.model-CgX8R00S.js';
+import { af as OrganizationModel, bp as Roles, q as EventModel, al as PeopleGroupModel, S as InstructionModel, a9 as NewsModel, aA as ProjectModel, cq as UserModel } from '../instruction.model-BmlHhPOf.js';
 import { P as PermissionType } from '../permissions.model-DCQ_saKg.js';
 import * as _tiptap_core from '@tiptap/core';
 import { Node, Extensions } from '@tiptap/core';
