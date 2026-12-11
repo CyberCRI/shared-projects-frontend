@@ -296,6 +296,7 @@ interface PeopleGroupModel {
         news: number;
         event: number;
     };
+    similarity?: number;
 }
 type PeopleGroupIdOrSlug = PeopleGroupModel['id'] | PeopleGroupModel['slug'];
 type PeopleGroupModulesKeys = keyof PeopleGroupModel['modules'];
@@ -455,6 +456,7 @@ type Researcher = {
         fundings: number;
         structures: number;
     };
+    similarity?: number;
 };
 type ResearcherModulesKeys = keyof Researcher['modules'];
 type TranslatedResearcher = Translated<Omit<Researcher, 'domains' | 'user'>, 'bio' | 'short_bio'> & {
@@ -476,6 +478,7 @@ type ResearcherDocument = {
         similars: number;
         journals: number;
     };
+    similarity?: number;
 };
 type DocumentModulesKeys = keyof ResearcherDocument['modules'];
 type TranslatedResearcherDocument = Translated<Omit<ResearcherDocument, 'domains'>, 'title' | 'description'> & {
@@ -737,6 +740,7 @@ interface UserModel extends BaseModel {
     };
     settings?: UserSettings;
     role?: string;
+    similarity?: number;
 }
 type UserModulesKeys = keyof UserModel['modules'];
 type UserModuleExtra = UserModulesKeys | 'resources' | 'privacy';
@@ -1132,6 +1136,7 @@ interface ProjectModel extends Omit<BaseModel, 'id'> {
         tabs: number;
     };
     template?: TemplateModel;
+    similarity?: number;
 }
 type ProjectModulesKeys = keyof ProjectModel['modules'];
 type ProjectModuleExtra = ProjectModulesKeys | 'resources' | 'description';

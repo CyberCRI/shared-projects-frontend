@@ -376,6 +376,7 @@ export type Researcher = {
     fundings: number
     structures: number
   }
+  similarity?: number
 }
 export type ResearcherModulesKeys = keyof Researcher['modules']
 
@@ -404,6 +405,8 @@ export type ResearcherDocument = {
     similars: number
     journals: number
   }
+
+  similarity?: number
 }
 export type DocumentModulesKeys = keyof ResearcherDocument['modules']
 

@@ -94,6 +94,7 @@ export interface UserModel extends BaseModel {
   settings?: UserSettings
 
   role?: string
+  similarity?: number
 }
 
 export type UserModulesKeys = keyof UserModel['modules']

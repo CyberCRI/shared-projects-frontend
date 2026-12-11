@@ -54,6 +54,7 @@ export interface ProjectModel extends Omit<BaseModel, 'id'> {
     tabs: number
   }
   template?: TemplateModel
+  similarity?: number
 }
 
 export type ProjectModulesKeys = keyof ProjectModel['modules']

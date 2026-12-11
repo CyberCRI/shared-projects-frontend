@@ -43,6 +43,7 @@ export interface PeopleGroupModel {
     news: number
     event: number
   }
+  similarity?: number
 }
 
 export type PeopleGroupIdOrSlug = PeopleGroupModel['id'] | PeopleGroupModel['slug']
