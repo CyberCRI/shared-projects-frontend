@@ -58,6 +58,8 @@ export interface OrganizationModel extends BaseModel {
     files: number
     categories: number
   }
+
+  enable_ia: boolean
 }
 
 export type OrganizationModulesKey = keyof OrganizationModel['modules']

@@ -910,6 +910,7 @@ interface OrganizationModel extends BaseModel {
         files: number;
         categories: number;
     };
+    enable_ia: boolean;
 }
 type OrganizationModulesKey = keyof OrganizationModel['modules'];
 type OrganizationPatchInput = Partial<OrganizationModel> & {
