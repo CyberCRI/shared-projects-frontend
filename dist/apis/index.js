@@ -1475,25 +1475,25 @@ async function getProjectGroups(projectId, config = {}) {
 // src/apis/recommendations.service.ts
 async function getRecommendationsUsers(organizationCode, config = {}) {
   return await clientAPI(
-    `organization/${organizationCode}/recomendations/users/`,
+    `organization/${organizationCode}/recommendations/users/`,
     config
   );
 }
 async function getRecommendationsProjects(organizationCode, config = {}) {
   return await clientAPI(
-    `organization/${organizationCode}/recomendations/projects/`,
+    `organization/${organizationCode}/recommendations/projects/`,
     config
   );
 }
 async function getRecommendationsGroups(organizationCode, config = {}) {
   return await clientAPI(
-    `organization/${organizationCode}/recomendations/groups/`,
+    `organization/${organizationCode}/recommendations/groups/`,
     config
   );
 }
 async function getRecommendationsPublications(organizationCode, config = {}) {
   return await clientAPI(
-    `organization/${organizationCode}/recomendations/publications/`,
+    `organization/${organizationCode}/recommendations/publications/`,
     config
   );
 }

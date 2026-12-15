@@ -13,7 +13,7 @@ export async function getRecommendationsUsers(
   config: ClientAPIOptions<QueryFilterRecommendationUser> = {}
 ) {
   return await clientAPI<PaginationResult<UserModel>>(
-    `organization/${organizationCode}/recomendations/users/`,
+    `organization/${organizationCode}/recommendations/users/`,
     config
   )
 }
@@ -23,7 +23,7 @@ export async function getRecommendationsProjects(
   config: ClientAPIOptions<QueryFilterRecommendationProject> = {}
 ) {
   return await clientAPI<PaginationResult<ProjectModel>>(
-    `organization/${organizationCode}/recomendations/projects/`,
+    `organization/${organizationCode}/recommendations/projects/`,
     config
   )
 }
@@ -33,7 +33,7 @@ export async function getRecommendationsGroups(
   config: ClientAPIOptions<QueryFilterRecommendationGroup> = {}
 ) {
   return await clientAPI<PaginationResult<ProjectModel>>(
-    `organization/${organizationCode}/recomendations/groups/`,
+    `organization/${organizationCode}/recommendations/groups/`,
     config
   )
 }
@@ -43,7 +43,7 @@ export async function getRecommendationsPublications(
   config: ClientAPIOptions<QueryFilterRecommendationDocument> = {}
 ) {
   return await clientAPI<PaginationResult<ProjectModel>>(
-    `organization/${organizationCode}/recomendations/publications/`,
+    `organization/${organizationCode}/recommendations/publications/`,
     config
   )
 }
