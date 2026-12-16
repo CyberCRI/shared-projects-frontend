@@ -153,6 +153,12 @@ export type PositionCode =
   | 'Autre_AP'
   | 'Stag'
 
+// position code with its label, translated in the request language
+export interface PositionCodeLabel {
+  code: PositionCode
+  label: string
+}
+
 // Relation between a researcher and a structure(MEMBER_OF / EMPLOYED_AT in crisalid)
 export interface ResearcherStructure extends BaseModel {
   id: number
