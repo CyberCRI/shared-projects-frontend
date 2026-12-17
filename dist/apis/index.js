@@ -345,6 +345,12 @@ var getResearcherStructures = (organizationCode, researchId, config = {}) => {
     config
   );
 };
+var getPositionCodes = (organizationCode, config = {}) => {
+  return clientAPI(
+    `crisalid/organization/${organizationCode}/researcher/position-codes/`,
+    config
+  );
+};
 var getAllAward = (organizationCode, config = {}) => {
   return clientAPI(
     `crisalid/organization/${organizationCode}/award/`,
@@ -2024,6 +2030,7 @@ export {
   getOrganizationFiles,
   getOrganizations,
   getPatent,
+  getPositionCodes,
   getProject,
   getProjectAnnouncements,
   getProjectAttachmentFile,
