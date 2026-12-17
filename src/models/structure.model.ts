@@ -153,6 +153,12 @@ export type PositionCode =
   | 'Autre_AP'
   | 'Stag'
 
+// position code with its label, translated in the request language
+export interface PositionCodeLabel {
+  code: PositionCode
+  label: string
+}
+
 // Relation between a researcher and a structure(MEMBER_OF / EMPLOYED_AT in crisalid)
 export interface ResearcherStructure extends BaseModel {
   id: number
@@ -183,6 +189,7 @@ export type QueryFilterStructure = Partial<
     external: boolean
     researcher: Researcher['id']
     modules: ModulesQuery<StructureModulesKeys>
+    modules_structures: ModulesQuery<StructureModulesKeys>
   } & PaginationQuery
 >
 
@@ -195,6 +202,7 @@ export type QueryFilterStructureRelation = Partial<
     structure: Structure['id']
     related_structure: Structure['id']
     modules: ModulesQuery<StructureModulesKeys>
+    modules_structures: ModulesQuery<StructureModulesKeys>
   } & PaginationQuery
 >
 

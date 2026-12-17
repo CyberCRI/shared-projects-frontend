@@ -376,6 +376,7 @@ export type Researcher = {
     fundings: number
     structures: number
   }
+  similarity?: number
 }
 export type ResearcherModulesKeys = keyof Researcher['modules']
 
@@ -404,6 +405,8 @@ export type ResearcherDocument = {
     similars: number
     journals: number
   }
+
+  similarity?: number
 }
 export type DocumentModulesKeys = keyof ResearcherDocument['modules']
 
@@ -550,7 +553,10 @@ export type QueryFilterDocument = Partial<{
   document_type: DocumentCrisalidType | ''
   roles: Relators
   modules: ModulesQuery<DocumentModulesKeys>
+  modules_documents: ModulesQuery<DocumentModulesKeys>
   ordering: Ordering<'publication_date'>
+  serializer: 'light'
+  search: string
 }>
 
 export type QueryFilterAward = Partial<
@@ -639,6 +645,7 @@ export type QueryFilterResearcher = Partial<
     structure: Structure['id']
 
     modules: ModulesQuery<ResearcherModulesKeys>
+    modules_researchers: ModulesQuery<ResearcherModulesKeys>
   } & PaginationQuery
 >
 

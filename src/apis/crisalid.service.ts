@@ -20,6 +20,7 @@ import {
   QueryFilterResearcher,
 } from '../models/researcher.model'
 import {
+  PositionCodeLabel,
   QueryFilterStructure,
   QueryFilterStructureDomain,
   ResearcherStructure,
@@ -212,6 +213,17 @@ export const getResearcherStructures = (
 ) => {
   return clientAPI<PaginationResult<ResearcherStructure>>(
     `crisalid/organization/${organizationCode}/researcher/${researchId}/structures/`,
+    config
+  )
+}
+
+// all the HCERES position codes of researchers in structures, with their labels
+export const getPositionCodes = (
+  organizationCode: OrganizationModel['code'],
+  config: ClientAPIOptions = {}
+) => {
+  return clientAPI<PositionCodeLabel[]>(
+    `crisalid/organization/${organizationCode}/researcher/position-codes/`,
     config
   )
 }

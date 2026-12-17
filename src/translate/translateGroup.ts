@@ -2,6 +2,7 @@ import { Language, PeopleGroupModel, TranslatedPeopleGroupModel } from '../model
 import { translateStructure } from './translateStructure'
 import { translateEntity, translateMany } from './utils'
 import { translateLocation } from './translateLocation'
+import { translateTag } from './translateTag'
 
 export const translateGroup = (
   data: PeopleGroupModel,
@@ -23,6 +24,10 @@ export const translateGroup = (
 
   if (data.structure) {
     translated.structure = translateStructure(data.structure, locale)
+  }
+
+  if (data.tags) {
+    translated.tags = translateMany(translateTag, data.tags, locale)
   }
 
   return translated

@@ -58,6 +58,8 @@ export interface OrganizationModel extends BaseModel {
     files: number
     categories: number
   }
+
+  enable_ia: boolean
 }
 
 export type OrganizationModulesKey = keyof OrganizationModel['modules']
@@ -91,4 +93,5 @@ export type TranslatedOrganizationModel = Translated<
 
 export type QueryFilterOrganization = Partial<{
   modules: ModulesQuery<OrganizationModulesKey>
+  modules_organizations: ModulesQuery<OrganizationModulesKey>
 }>

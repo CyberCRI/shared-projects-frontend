@@ -65,6 +65,7 @@ export type QueryFilterProjectTab = Partial<
     show_preview: boolean
     show_tab: boolean
     modules: ModulesQuery<ProjectTabModulesKeys>
+    modules_project_tabs: ModulesQuery<ProjectTabModulesKeys>
   } & PaginationQuery
 >
 

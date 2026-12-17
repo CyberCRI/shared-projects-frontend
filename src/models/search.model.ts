@@ -13,7 +13,6 @@ import type {
 import type { TranslatedUserModel, UserModel, UserModulesKeys } from './user.model'
 import type { ProjectCategoryModel } from './project-category.model'
 import type { ModulesQuery, Ordering } from '../interfaces/query'
-import type { OrganizationModel } from './organization.model'
 import { PaginationQuery } from '../interfaces/pagination'
 import { ResearcherModulesKeys } from './researcher.model'
 import type { Language, SearchObjectType } from './types'
@@ -104,6 +103,12 @@ export type QueryFilterSearch = Partial<
       | UserModulesKeys
       | ResearcherModulesKeys
     >
+
+    modules_projects: ModulesQuery<ProjectModulesKeys>
+    modules_groups: ModulesQuery<PeopleGroupModulesKeys>
+    modules_structures: ModulesQuery<StructureModulesKeys>
+    modules_users: ModulesQuery<UserModulesKeys>
+    modules_researchers: ModulesQuery<ResearcherModulesKeys>
     // extras
 
     exclude_projects: ProjectModel['id'][]
@@ -114,5 +119,8 @@ export type QueryFilterSearch = Partial<
     exclude_groups: PeopleGroupModel['id'][]
     exclude_projects_in_group: PeopleGroupModel['id']
     exclude_users_in_group: PeopleGroupModel['id']
+
+    // return only group when user is "leader"
+    managed_groups: boolean
   } & PaginationQuery
 >

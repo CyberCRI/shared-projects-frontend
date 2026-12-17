@@ -1,4 +1,4 @@
-type Ordering<T extends string> = `-${T}` | T;
+type Ordering<T extends string> = `?` | `-${T}` | T;
 type ModulesQuery<T extends string> = 'none' | 'all' | T[];
 
 /**

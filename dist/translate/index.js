@@ -354,6 +354,9 @@ var translateGroup = (data, locale) => {
   if (data.structure) {
     translated.structure = translateStructure(data.structure, locale);
   }
+  if (data.tags) {
+    translated.tags = translateMany(translateTag, data.tags, locale);
+  }
   return translated;
 };
 

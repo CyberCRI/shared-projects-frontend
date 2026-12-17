@@ -345,6 +345,12 @@ var getResearcherStructures = (organizationCode, researchId, config = {}) => {
     config
   );
 };
+var getPositionCodes = (organizationCode, config = {}) => {
+  return clientAPI(
+    `crisalid/organization/${organizationCode}/researcher/position-codes/`,
+    config
+  );
+};
 var getAllAward = (organizationCode, config = {}) => {
   return clientAPI(
     `crisalid/organization/${organizationCode}/award/`,
@@ -1473,27 +1479,27 @@ async function getProjectGroups(projectId, config = {}) {
 }
 
 // src/apis/recommendations.service.ts
-async function getProjectsRecommendationsForUser(organizationCode, config = {}) {
+async function getRecommendationsUsers(organizationCode, config = {}) {
   return await clientAPI(
-    `organization/${organizationCode}/recommended-project/user/`,
+    `organization/${organizationCode}/recommendations/users/`,
     config
   );
 }
-async function getRandomProjectsRecommendationsForUser(organizationCode, config = {}) {
+async function getRecommendationsProjects(organizationCode, config = {}) {
   return await clientAPI(
-    `organization/${organizationCode}/recommended-project/user/random/`,
+    `organization/${organizationCode}/recommendations/projects/`,
     config
   );
 }
-async function getUsersRecommendationsForUser(organizationCode, config = {}) {
+async function getRecommendationsGroups(organizationCode, config = {}) {
   return await clientAPI(
-    `organization/${organizationCode}/recommended-user/user/`,
+    `organization/${organizationCode}/recommendations/groups/`,
     config
   );
 }
-async function getRandomUsersRecommendationsForUser(organizationCode, config = {}) {
+async function getRecommendationsPublications(organizationCode, config = {}) {
   return await clientAPI(
-    `organization/${organizationCode}/recommended-user/user/random/`,
+    `organization/${organizationCode}/recommendations/publications/`,
     config
   );
 }
@@ -2024,6 +2030,7 @@ export {
   getOrganizationFiles,
   getOrganizations,
   getPatent,
+  getPositionCodes,
   getProject,
   getProjectAnnouncements,
   getProjectAttachmentFile,
@@ -2045,9 +2052,10 @@ export {
   getProjectSimilars,
   getProjectTab,
   getProjectTabItem,
-  getProjectsRecommendationsForUser,
-  getRandomProjectsRecommendationsForUser,
-  getRandomUsersRecommendationsForUser,
+  getRecommendationsGroups,
+  getRecommendationsProjects,
+  getRecommendationsPublications,
+  getRecommendationsUsers,
   getResearchDocumentCitations,
   getResearchDocumentSimilars,
   getResearcherAffiliated,
@@ -2092,7 +2100,6 @@ export {
   getUserResearchDocumentAnalytics,
   getUserSkill,
   getUserSkills,
-  getUsersRecommendationsForUser,
   lockUnlockProject,
   mergeQueryWithOrganization,
   offerMentorship,

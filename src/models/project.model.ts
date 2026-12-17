@@ -54,6 +54,7 @@ export interface ProjectModel extends Omit<BaseModel, 'id'> {
     tabs: number
   }
   template?: TemplateModel
+  similarity?: number
 }
 
 export type ProjectModulesKeys = keyof ProjectModel['modules']
@@ -92,7 +93,7 @@ export type RemoveLinkedProjectInput = {
   project_ids: string[]
 }
 
-export type ProjectOutput = Required<ProjectModel> & {
+export type ProjectOutput = Required<Omit<ProjectModel, 'similarity'>> & {
   organizations: OrganizationOutput[]
   categories: ProjectCategoryOutput[]
   geolocation_coordinates: LocationOutput
